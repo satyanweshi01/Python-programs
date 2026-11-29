@@ -35,8 +35,8 @@ class MainWindow(QMainWindow):
         proceed_btn = QPushButton("Proceed") # botton component
         proceed_btn.clicked.connect(self.imageprocessing)
 
-        self.line_edit = QLineEdit("Watermarked Text") # one line text box
-        
+        self.line_edit = QLineEdit() # one line text box
+        self.line_edit.setPlaceholderText("Watermarked Text")
 
 
         layout.addWidget(label)
@@ -56,7 +56,8 @@ class MainWindow(QMainWindow):
         self.imported_file_path = response[0]
 
     def imageprocessing(self):
-        watermarked_text = self.line_edit.text()
+        watermarked_text = self.line_edit.text() or "Watermarked Text"
+        # print(f"text: {watermarked_text}")
         if self.imported_file_path != None:
             add_watermark_overlay(self.imported_file_path,"output.png",watermarked_text)
         else:
