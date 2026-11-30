@@ -1,0 +1,24 @@
+.grid-container{
+    height: 100%;
+    display: grid;  
+    grid-template-columns: repeat(3,100px);
+    grid-template-rows: repeat(3,100px);
+    
+    grid-row-gap: 50px;
+    grid-column-gap: 50px;
+}
+
+.item{
+
+    background-color: royalblue;
+    font-size: 40pt;
+}
+
+#box1{
+    grid-column-start: 1;
+    grid-column-end: 4;
+}
+#box2{
+    grid-column-start: 1;
+    grid-column-end: 3;
+}
